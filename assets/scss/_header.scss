@@ -1,0 +1,142 @@
+@use "common" as *;
+
+.header-section {
+    padding-top: 40px;
+    padding-bottom: 30px;
+    padding-left: 20px;
+    padding-right: 20px;
+
+    .container-layout {
+        max-width: 1320px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+}
+
+.header-logo {
+    img{
+        @include mq(lg){
+            width: 60px;
+        }
+        @include mq(md){
+            width: 60px;
+        }
+        @include mq(xs){
+            width: 60px;
+        }
+    }
+}
+
+.main-menu {
+    @include mq(lg){
+        display: none;
+    }
+    @include mq(md){
+        display: none;
+    }
+    @include mq(xs){
+        display: none;
+    }
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            display: inline-block;
+            margin-right: 32px;
+            position: relative;
+            z-index: 1;
+
+            @include mq(xl) {
+                margin-right: 20px;
+            }
+
+            &:last-child {
+                margin-right: 0;
+            }
+
+            &:hover {
+                > a{
+                    color: $theme-color;
+
+                    .icon {
+                        svg {
+                            transform: rotate(180deg);
+                            path {
+                                stroke: $theme-color;
+                            }
+                        }
+                    }
+                }
+            }
+
+            a {
+                display: inline-block;
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 20px;
+                color: #000000;
+                @include mq(lg) {
+                    font-size: 18px;
+                }
+
+                .icon {
+                    margin-left: 8px;
+
+                    svg {
+                        @include transition(0.3s);
+                    }
+                }
+            }
+
+
+            &:hover{
+                > ul{
+                    visibility: visible;
+                    opacity: 1;
+                    top: 100%;
+                }
+            }
+
+            ul {
+                position: absolute;
+                left: 0;
+                top: 120%;
+                z-index: 999;
+                padding: 10px 0px;
+                width: 260px;
+                background: #FFFFFF;
+                box-shadow: 0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+                margin: 0;
+                visibility: hidden;
+                opacity: 0;
+                @include transition(0.3s);
+
+                li {
+                    display: block;
+                    margin: 0 0 4px;
+
+                    &:last-child {
+                        margin: 0;
+                    }
+
+                    a {
+                        display: flex;
+                        align-items: center;
+                        gap: 16px;
+                        padding: 12px;
+                        font-weight: 500;
+                        font-size: 18px;
+                        line-height: 18px;
+                        color: #000000;
+                    }
+                }
+            }
+        }
+    }
+}
